@@ -1,7 +1,7 @@
 {
     "name": "Journal Voucher Report",
     "summary": "Print journal vouchers from journal entries",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Accounting",
     "author": "Thein Htoo Aung",
     "license": "LGPL-3",

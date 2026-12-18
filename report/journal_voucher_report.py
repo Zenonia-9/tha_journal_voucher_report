@@ -21,6 +21,11 @@ def _get_journal_voucher_report_values(report_model, docids, data=None):
     if any(move.state != "posted" for move in docs):
         raise UserError(_("You can only print posted journal entries."))
 
+    # List-view selections may arrive in the view's newest-first order.
+    docs = docs.sorted(
+        key=lambda move: (move.date or move.create_date.date(), move.name or "", move.id)
+    )
+
     company_currency = docs[:1].company_currency_id or report_model.env.company.currency_id
     return {
         "doc_ids": docs.ids,
